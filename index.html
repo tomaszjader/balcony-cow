@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BalconyCow — Krowa na balkonie</title>
+  <meta name="description" content="Poznaj Mućkę z czwartego piętra. Przewiń jej filmowy poranek i sprawdź, ile mleka wypijasz w kawie przez miesiąc.">
+  <meta name="theme-color" content="#fffdf7">
+  <link rel="canonical" href="https://tomaszjader.github.io/balcony-cow/">
+  <meta property="og:url" content="https://tomaszjader.github.io/balcony-cow/">
+  <meta property="og:title" content="BalconyCow — Krowa na balkonie">
+  <meta property="og:description" content="Na czwartym piętrze zamieszkała Mućka. Zobacz, jak budzi się osiedle.">
+  <meta property="og:image" content="https://tomaszjader.github.io/balcony-cow/assets/balkon.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="cow.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="start">
+<a class="skip" href="#mucka">Przejdź do treści</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3M1 13l2 1m20-1-2 1"/></symbol>
+</svg>
+<header>
+  <div class="bar">
+    <a class="brand" href="#start"><img src="cow.svg" width="48" height="42" alt="">Balcony<span>Cow</span></a>
+    <nav id="nav" aria-label="Menu główne">
+      <a href="#mucka">Poznaj Mućkę</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#pytania">Pytania</a>
+    </nav>
+    <a href="#kontakt" class="pill top">Kontakt <svg class="up"><use href="#arrow"/></svg></a>
+    <button class="toggle" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+  <section class="reel" aria-label="Filmowy poranek z Mućką">
+    <div class="stage">
+      <div class="scene">
+        <img src="assets/balkon.jpg" alt="Łaciata krowa z dzwonkiem wygląda przez balustradę obok czerwonych pelargonii." fetchpriority="high" width="1920" height="1080">
+        <video playsinline preload="none" muted aria-hidden="true"></video>
+      </div>
+      <div class="intro">
+        <div class="kicker"><svg><use href="#sun"/></svg> Poranek na czwartym piętrze</div>
+        <h1>Krowa na<br><em>balkonie.</em></h1>
+        <p>Jedni mają pelargonie. My mamy Mućkę.<br>Najgłośniejszą sąsiadkę na osiedlu.</p>
+        <div class="actions">
+          <a class="pill" href="#mucka">Poznaj Mućkę <svg class="down"><use href="#arrow"/></svg></a>
+          <button id="listen" hidden><span><svg><use href="#sound"/></svg></span><b>Posłuchaj</b></button>
+        </div>
+        <span id="sound-status" role="status"></span>
+      </div>
+      <div class="strip" hidden>
+        <a href="#mucka" class="scroll"><svg class="down"><use href="#arrow"/></svg>Przewiń, żeby ożywić scenę</a>
+        <div class="meter" aria-hidden="true"><span id="time">0:00</span><i></i>0:05</div>
+      </div>
+    </div>
+  </section>
+  <section id="mucka" class="wrap duo">
+    <figure>
+      <img src="assets/mucka.jpg" alt="Mućka pochyla różowy nos nad pelargonią." width="800" height="1001" loading="lazy">
+      <figcaption>Mućka, piętro 4.</figcaption>
+    </figure>
+    <div>
+      <div class="kicker">Z życia osiedla</div>
+      <h2>Dzień dobry.<br><em>A raczej muu.</em></h2>
+      <p>W poniedziałek o szóstej rano pan z parteru odłożył gazetę. Nad jego głową, między dwiema doniczkami, pojawił się wielki różowy nos.</p>
+      <p>Od tamtej pory o poranku cały blok wychodzi na balkony. Każdy z kubkiem kawy. Każdy z tym samym pytaniem.</p>
+      <a class="link" href="#kalkulator">Kto dziś przyniósł mleko? <svg class="down"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section id="kalkulator" class="milk">
+    <div class="wrap">
+      <div class="kicker">Kalkulator mleka</div>
+      <h2>Ile mleka <em>do kawy?</em></h2>
+      <p>Policz zużycie w całym domu przez 30 dni.</p>
+      <form class="calc">
+        <div class="controls">
+          <label for="cups">Kawy dziennie <output for="cups">2</output></label>
+          <input type="range" id="cups" min="1" max="20" value="2">
+          <label for="milk">Mleko na kawę <output for="milk">100 ml</output></label>
+          <input type="range" id="milk" min="0" max="300" step="5" value="100">
+          <label for="price">Cena za litr <span class="number"><input type="number" step="0.01" min="0" max="999" value="4.50" required inputmode="decimal" id="price"> zł</span></label>
+          <small>Wartości są przykładowe. Możesz je zmienić.</small>
+          <button type="reset">Przywróć ustawienia</button>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h3>Miesięcznie zużywasz</h3>
+          <strong id="litres">6 l</strong>
+          <div class="split">Liczba kaw <b id="total">60</b></div>
+          <div class="split">Koszt mleka <b id="cost">27,00 zł</b></div>
+          <p id="verdict">Czyli 6 litrowych kartonów.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="wrap duo faq" id="pytania">
+    <div>
+      <div class="kicker">Pytania sąsiadów</div>
+      <h2>A co na to<br><em>spółdzielnia?</em></h2>
+      <details open><summary>Czy Mućka naprawdę mieszka na balkonie?</summary>
+        <p>Tylko w naszej opowieści. Zdjęcia i film powstały w Higgsfieldzie. Prawdziwym krowom zostawmy pastwisko, a na balkonie posadźmy pelargonie.</p></details>
+      <details><summary>Jak wjechała na czwarte piętro?</summary>
+        <p>Windą. Po wszystkim w kabinie znaleziono źdźbło trawy i kartkę „Proszę nie naciskać wszystkich pięter kopytem”.</p></details>
+      <details><summary>Dlaczego film się cofa?</summary>
+        <p>Przewijasz stronę w górę, więc Mućka wraca do początku sceny. Przycisk „Posłuchaj” odtwarza całe ujęcie z dźwiękiem. Przy ograniczonym ruchu film włączasz samodzielnie.</p></details>
+      <details><summary>Czy kalkulator uwzględnia cenę kawy?</summary>
+        <p>Liczymy samo mleko. Liczbę kaw dziennie mnożymy przez ilość mleka w jednej kawie i przez 30 dni. Wynik w litrach mnożymy przez podaną cenę.</p></details>
+    </div>
+    <figure><img src="assets/kawa.jpg" alt="Niebieski kubek kawy i karafka mleka na balkonie w porannym słońcu." width="720" height="901" loading="lazy"></figure>
+  </section>
+  <section id="kontakt">
+    <div class="wrap duo">
+      <div><div class="kicker">Kontakt</div>
+        <h2>Listy do<br><em>Mućki.</em></h2>
+        <p>Co powinno się wydarzyć jutro na czwartym piętrze? Napisz do autora projektu.</p>
+        <a class="link" href="mailto:tomasz.jader@gmail.com">tomasz.jader@gmail.com <svg class="up"><use href="#arrow"/></svg></a>
+      </div>
+      <form id="letter" hidden>
+        <label for="name">Imię</label><input id="name" autocomplete="given-name" required maxlength="60" placeholder="Jak masz na imię?">
+        <label for="message">Wiadomość</label><textarea id="message" rows="4" required maxlength="1000" placeholder="Droga Mućko…"></textarea>
+        <div class="actions"><button type="submit" class="pill">Otwórz pocztę <svg class="up"><use href="#arrow"/></svg></button>
+        <button id="copy" type="button">Kopiuj treść</button></div>
+        <small role="status">Wiadomość wyślesz samodzielnie w swojej aplikacji pocztowej.</small>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#start"><img src="cow.svg" alt="" width="44" height="40">Balcony<span>Cow</span></a>
+  <a href="https://tomaszjader.github.io/balcony-farm/">Zajrzyj do BalconyFarm ↗</a>
+  <a href="#start">Na górę ↑</a>
+</footer>
+</body>
+</html>
