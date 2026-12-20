@@ -2,6 +2,32 @@
 const $ = selector => document.querySelector(selector);
 document.documentElement.classList.add('js');
 
+const lang = document.documentElement.lang;
+const en = lang === 'en';
+const zh = lang === 'zh-Hans';
+const locale = en ? 'en-GB' : zh ? 'zh-CN' : 'pl-PL';
+const translate = (pl, english, chinese) => en ? english : zh ? chinese : pl;
+const scriptURL = document.currentScript.src;
+const language = $('.language');
+document.addEventListener('click', event => {
+  if (!language.contains(event.target) || event.target.closest('a')) language.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && language.open) {
+    language.open = false;
+    language.querySelector('summary').focus();
+  }
+});
+language.addEventListener('focusout', event => {
+  if (event.relatedTarget && !language.contains(event.relatedTarget)) language.open = false;
+});
+language.addEventListener('toggle', () => {
+  if (!language.open) return;
+  const section = [...document.querySelectorAll('main section[id]')].reverse()
+    .find(el => el.getBoundingClientRect().top <= innerHeight / 2);
+  for (const link of language.querySelectorAll('a')) link.hash = section?.id || '';
+});
+
 const toggle = $('.toggle');
 const nav = $('#nav');
 const narrow = matchMedia('(max-width: 900px)');
@@ -34,13 +60,14 @@ const reel = $('.reel');
 const stage = $('.stage');
 const video = $('video');
 const listen = $('#listen');
+const listenLabel = $('#listen b').textContent;
 const strip = $('.strip');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let playing = false, target = 0, queued = false, broken = false;
 function loadScene() {
   if (!video.hasAttribute('src')) {
     video.preload = 'auto';
-    video.src = 'assets/mucka.mp4';
+    video.src = new URL('assets/mucka.mp4', scriptURL).href;
   }
 }
 function showProgress(ratio) {
@@ -58,7 +85,7 @@ function stopScene() {
   video.pause();
   video.muted = true;
   listen.setAttribute('aria-pressed', 'false');
-  $('#listen b').textContent = 'Posłuchaj';
+  $('#listen b').textContent = listenLabel;
   showProgress(target);
   seek();
 }
@@ -98,7 +125,7 @@ video.addEventListener('error', () => {
   video.classList.remove('ready');
   broken = true;
   configureScene();
-  $('#sound-status').textContent = 'Nie udało się załadować filmu.';
+  $('#sound-status').textContent = translate('Nie udało się załadować filmu.', 'The film couldn’t load.', '短片加载失败。');
 });
 listen.onclick = async () => {
   if (playing) return stopScene();
@@ -107,14 +134,14 @@ listen.onclick = async () => {
   video.muted = false;
   video.currentTime = 0;
   listen.setAttribute('aria-pressed', 'true');
-  $('#listen b').textContent = 'Zatrzymaj';
+  $('#listen b').textContent = translate('Zatrzymaj', 'Stop', '停止');
   $('#sound-status').textContent = '';
   try {
     await video.play();
   } catch (error) {
     if (playing) {
       stopScene();
-      $('#sound-status').textContent = 'Nie udało się odtworzyć filmu. Spróbuj ponownie.';
+      $('#sound-status').textContent = translate('Nie udało się odtworzyć filmu. Spróbuj ponownie.', 'The film couldn’t play. Please try again.', '短片播放失败，请重试。');
     }
   }
 };
@@ -125,8 +152,8 @@ configureScene();
 
 const calc = $('.calc');
 const price = $('#price');
-const number = new Intl.NumberFormat('pl-PL', {maximumFractionDigits: 2});
-const money = new Intl.NumberFormat('pl-PL', {style: 'currency', currency: 'PLN'});
+const number = new Intl.NumberFormat(locale, {maximumFractionDigits: 2});
+const money = new Intl.NumberFormat(locale, {style: 'currency', currency: 'PLN'});
 function calculate() {
   const cups = $('#cups').valueAsNumber;
   const ml = $('#milk').valueAsNumber;
@@ -134,13 +161,15 @@ function calculate() {
   const cartons = Math.ceil(litres);
   const few = cartons % 10 >= 2 && cartons % 10 <= 4 && !(cartons % 100 >= 12 && cartons % 100 <= 14);
   $('output[for=cups]').textContent = cups;
-  $('output[for=milk]').textContent = ml + ' ml';
-  $('#milk').setAttribute('aria-valuetext', ml + ' ml');
-  $('#litres').textContent = number.format(litres) + ' l';
+  $('output[for=milk]').textContent = ml + (zh ? ' 毫升' : ' ml');
+  $('#milk').setAttribute('aria-valuetext', ml + (zh ? ' 毫升' : ' ml'));
+  $('#litres').textContent = number.format(litres) + translate(' l', ' L', ' 升');
   $('#total').textContent = cups * 30;
-  $('#cost').textContent = price.validity.valid ? money.format(litres * price.valueAsNumber) : '—';
-  $('#verdict').textContent = !price.validity.valid ? 'Podaj cenę od 0 do 999 zł z dokładnością do grosza.'
-    : !cartons ? 'Czarna kawa? Mućka ma wolne!'
+  $('#cost').textContent = price.validity.valid ? (zh ? (litres * price.valueAsNumber).toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 兹罗提' : money.format(litres * price.valueAsNumber)) : '—';
+  $('#verdict').textContent = !price.validity.valid ? translate('Podaj cenę od 0 do 999 zł z dokładnością do grosza.', 'Enter a price from PLN 0 to PLN 999 with up to two decimal places.', '请输入 0 到 999 兹罗提之间的价格，最多保留两位小数。')
+    : !cartons ? translate('Czarna kawa? Mućka ma wolne!', 'Black coffee? Mućka gets the day off!', '喝黑咖啡？哞哞今天放假啦！')
+    : en ? 'You’ll need ' + cartons + ' one-litre ' + (cartons === 1 ? 'carton.' : 'cartons.')
+    : zh ? '需要买 ' + cartons + ' 盒一升装牛奶。'
     : 'Na miesiąc wystarczy kupić ' + cartons + (cartons === 1 ? ' litrowy karton.' : few ? ' litrowe kartony.' : ' litrowych kartonów.');
 }
 calc.addEventListener('input', calculate);
@@ -151,14 +180,18 @@ calculate();
 // The draft stays in this browser until the visitor chooses how to use it.
 const letter = $('#letter');
 const statusText = $('#letter small');
+const initialStatus = statusText.textContent;
 letter.hidden = false;
 function draft() {
   return $('#message').value.trim() + '\n\n' + $('#name').value.trim();
 }
 for (const field of [$('#message'), $('#name')]) {
+  field.oninvalid = () => {
+    if (!field.value.trim()) field.setCustomValidity(translate('Wpisz treść.', 'Please fill in this field.', '请填写此项。'));
+  };
   field.oninput = () => {
-    field.setCustomValidity(field.value.trim() ? '' : 'Wpisz treść.');
-    statusText.textContent = 'Wiadomość wyślesz samodzielnie w swojej aplikacji pocztowej.';
+    field.setCustomValidity(field.value.trim() ? '' : translate('Wpisz treść.', 'Please fill in this field.', '请填写此项。'));
+    statusText.textContent = initialStatus;
   };
 }
 letter.onsubmit = event => {
@@ -169,9 +202,9 @@ $('#copy').onclick = async () => {
   if (!letter.reportValidity()) return;
   try {
     await navigator.clipboard.writeText(draft());
-    statusText.textContent = 'Skopiowano wiadomość z podpisem.';
+    statusText.textContent = translate('Skopiowano wiadomość z podpisem.', 'Message copied with your name.', '留言和署名已复制。');
   } catch {
     $('#message').select();
-    statusText.textContent = 'Zaznaczyliśmy treść bez podpisu. Skopiuj ją ręcznie.';
+    statusText.textContent = translate('Zaznaczyliśmy treść bez podpisu. Skopiuj ją ręcznie.', 'The message is selected without your name. Please copy it manually.', '已选中留言正文，不含署名。请手动复制。');
   }
 };

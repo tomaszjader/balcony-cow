@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BalconyCow — 阳台上的奶牛</title>
+  <meta name="description" content="来认识住在四楼的奶牛哞哞。滚动页面，看看她的早晨，再算算每个月喝咖啡要用多少牛奶。">
+  <meta name="theme-color" content="#fffdf7">
+  <link rel="canonical" href="https://tomaszjader.github.io/balcony-cow/zh/">
+  <link rel="alternate" hreflang="pl" href="https://tomaszjader.github.io/balcony-cow/">
+  <link rel="alternate" hreflang="en" href="https://tomaszjader.github.io/balcony-cow/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tomaszjader.github.io/balcony-cow/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://tomaszjader.github.io/balcony-cow/">
+  <meta property="og:url" content="https://tomaszjader.github.io/balcony-cow/zh/">
+  <meta property="og:title" content="BalconyCow — 阳台上的奶牛">
+  <meta property="og:description" content="四楼来了位新邻居，名叫哞哞。来看看她怎么叫醒整个小区。">
+  <meta property="og:image" content="https://tomaszjader.github.io/balcony-cow/assets/balkon.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../cow.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=2">
+  <script defer src="../app.js?v=2"></script>
+</head>
+<body id="start">
+<a class="skip" href="#mucka">跳到正文</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3M1 13l2 1m20-1-2 1"/></symbol>
+</svg>
+<header>
+  <div class="bar">
+    <a class="brand" href="#start"><img src="../cow.svg" width="48" height="42" alt="">Balcony<span>Cow</span></a>
+    <nav id="nav" aria-label="主菜单">
+      <a href="#mucka">认识哞哞</a>
+      <a href="#kalkulator">牛奶计算器</a>
+      <a href="#pytania">常见问题</a>
+    </nav>
+    <a href="#kontakt" class="pill top">联系我们 <svg class="up"><use href="#arrow"/></svg></a>
+    <details class="language">
+      <summary aria-label="选择语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>中文<i></i></summary>
+      <div>
+        <a href="../" lang="pl" hreflang="pl">Polski</a>
+        <a href="../en/" lang="en" hreflang="en">English</a>
+        <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+      </div>
+    </details>
+    <button class="toggle" hidden aria-controls="nav" aria-expanded="false" aria-label="菜单"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+  <section class="reel" aria-label="和哞哞一起迎接清晨">
+    <div class="stage">
+      <div class="scene">
+        <img src="../assets/balkon.jpg" alt="一头戴着铃铛的黑白花奶牛从阳台栏杆上探出头，旁边开着红色的天竺葵。" fetchpriority="high" width="1920" height="1080">
+        <video playsinline preload="none" muted aria-hidden="true"></video>
+      </div>
+      <div class="intro">
+        <div class="kicker"><svg><use href="#sun"/></svg> 四楼的清晨</div>
+        <h1>阳台上的<br><em>奶牛</em></h1>
+        <p>别人家阳台养天竺葵，我们家有哞哞。<br>整个小区就数她嗓门最大。</p>
+        <div class="actions">
+          <a class="pill" href="#mucka">认识哞哞 <svg class="down"><use href="#arrow"/></svg></a>
+          <button id="listen" hidden><span><svg><use href="#sound"/></svg></span><b>听一听</b></button>
+        </div>
+        <span id="sound-status" role="status"></span>
+      </div>
+      <div class="strip" hidden>
+        <a href="#mucka" class="scroll"><svg class="down"><use href="#arrow"/></svg>滚动页面，让画面动起来</a>
+        <div class="meter" aria-hidden="true"><span id="time">0:00</span><i></i>0:05</div>
+      </div>
+    </div>
+  </section>
+  <section id="mucka" class="wrap duo">
+    <figure>
+      <img src="../assets/mucka.jpg" alt="哞哞低下头，用粉红的鼻子闻着天竺葵。" width="800" height="1001" loading="lazy">
+      <figcaption>四楼的哞哞</figcaption>
+    </figure>
+    <div>
+      <div class="kicker">小区趣事</div>
+      <h2>早上好！<br><em>不对，是哞！</em></h2>
+      <p>星期一早上六点，一楼的大叔放下了报纸。他一抬头，就看见两盆花之间冒出了一个粉红色的大鼻子。</p>
+      <p>从那以后，每天早晨，整栋楼的邻居都会端着咖啡走上阳台。大家都想问同一个问题。</p>
+      <a class="link" href="#kalkulator">今天谁带了牛奶？ <svg class="down"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section id="kalkulator" class="milk">
+    <div class="wrap">
+      <div class="kicker">牛奶计算器</div>
+      <h2>咖啡里要加<em>多少牛奶？</em></h2>
+      <p>算算全家 30 天喝咖啡要用多少牛奶。</p>
+      <form class="calc">
+        <div class="controls">
+          <label for="cups">每天几杯咖啡 <output for="cups">2</output></label>
+          <input type="range" id="cups" min="1" max="20" value="2">
+          <label for="milk">每杯牛奶用量 <output for="milk">100 毫升</output></label>
+          <input type="range" id="milk" min="0" max="300" step="5" value="100">
+          <label for="price">每升价格 <span class="number"><input type="number" step="0.01" min="0" max="999" value="4.50" required inputmode="decimal" id="price"> PLN</span></label>
+          <small>这里是示例数据，可以按家里的实际情况调整。</small>
+          <button type="reset">恢复默认值</button>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h3>30 天的牛奶用量</h3>
+          <strong id="litres">6 升</strong>
+          <div class="split">咖啡杯数 <b id="total">60</b></div>
+          <div class="split">牛奶费用 <b id="cost">27.00 兹罗提</b></div>
+          <p id="verdict">需要买 6 盒一升装牛奶。</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="wrap duo faq" id="pytania">
+    <div>
+      <div class="kicker">邻居们的提问</div>
+      <h2>邻居们<br><em>怎么看？</em></h2>
+      <details open><summary>哞哞真的住在阳台上吗？</summary>
+        <p>只有故事里的哞哞才住在阳台上。照片和短片都用 Higgsfield 生成。真正的奶牛还是在牧场上自在，阳台就留给天竺葵吧。</p></details>
+      <details><summary>她是怎么上四楼的？</summary>
+        <p>她坐电梯上来的。后来，有人在电梯里发现了一根草和一张纸条，上面写着：“请不要用蹄子把每层楼的按钮都按一遍。”</p></details>
+      <details><summary>为什么短片会倒放？</summary>
+        <p>向上滚动页面，哞哞就会回到开头。点“听一听”可以播放带声音的完整短片。开启减少动态效果后，短片只会在你点击时播放。</p></details>
+      <details><summary>计算结果包含咖啡的价格吗？</summary>
+        <p>这里只算牛奶。每天的咖啡杯数乘以每杯的牛奶用量，再乘以 30 天。把总量换算成升，乘以每升的价格，就是牛奶费用。</p></details>
+    </div>
+    <figure><img src="../assets/kawa.jpg" alt="晨光洒在阳台上的蓝色咖啡杯和一壶牛奶上。" width="720" height="901" loading="lazy"></figure>
+  </section>
+  <section id="kontakt">
+    <div class="wrap duo">
+      <div><div class="kicker">联系我们</div>
+        <h2>给哞哞<br><em>写封信</em></h2>
+        <p>明天四楼会发生什么？写信告诉 BalconyCow 的作者吧。</p>
+        <a class="link" href="mailto:tomasz.jader@gmail.com">tomasz.jader@gmail.com <svg class="up"><use href="#arrow"/></svg></a>
+      </div>
+      <form id="letter" hidden>
+        <label for="name">姓名</label><input id="name" autocomplete="given-name" required maxlength="60" placeholder="怎么称呼你？">
+        <label for="message">留言</label><textarea id="message" rows="4" required maxlength="1000" placeholder="亲爱的哞哞……"></textarea>
+        <div class="actions"><button type="submit" class="pill">打开邮箱 <svg class="up"><use href="#arrow"/></svg></button>
+        <button id="copy" type="button">复制留言</button></div>
+        <small role="status">请在邮件应用中确认内容并自行发送。</small>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#start"><img src="../cow.svg" alt="" width="44" height="40">Balcony<span>Cow</span></a>
+  <a href="https://tomaszjader.github.io/balcony-farm/zh/">逛逛 BalconyFarm ↗</a>
+  <a href="#start">回到顶部 ↑</a>
+</footer>
+</body>
+</html>

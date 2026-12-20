@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BalconyCow — A Cow on the Balcony</title>
+  <meta name="description" content="Meet Mućka on the fourth floor. Scroll through her morning and see how much milk goes into your coffee each month.">
+  <meta name="theme-color" content="#fffdf7">
+  <link rel="canonical" href="https://tomaszjader.github.io/balcony-cow/en/">
+  <link rel="alternate" hreflang="pl" href="https://tomaszjader.github.io/balcony-cow/">
+  <link rel="alternate" hreflang="en" href="https://tomaszjader.github.io/balcony-cow/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tomaszjader.github.io/balcony-cow/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://tomaszjader.github.io/balcony-cow/">
+  <meta property="og:url" content="https://tomaszjader.github.io/balcony-cow/en/">
+  <meta property="og:title" content="BalconyCow — A Cow on the Balcony">
+  <meta property="og:description" content="Mućka has moved in on the fourth floor. See how the neighbourhood wakes up.">
+  <meta property="og:image" content="https://tomaszjader.github.io/balcony-cow/assets/balkon.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../cow.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=2">
+  <script defer src="../app.js?v=2"></script>
+</head>
+<body id="start">
+<a class="skip" href="#mucka">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3M1 13l2 1m20-1-2 1"/></symbol>
+</svg>
+<header>
+  <div class="bar">
+    <a class="brand" href="#start"><img src="../cow.svg" width="48" height="42" alt="">Balcony<span>Cow</span></a>
+    <nav id="nav" aria-label="Main menu">
+      <a href="#mucka">Meet Mućka</a>
+      <a href="#kalkulator">Calculator</a>
+      <a href="#pytania">FAQ</a>
+    </nav>
+    <a href="#kontakt" class="pill top">Contact <svg class="up"><use href="#arrow"/></svg></a>
+    <details class="language">
+      <summary aria-label="Choose language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN<i></i></summary>
+      <div>
+        <a href="../" lang="pl" hreflang="pl">Polski</a>
+        <a href="../en/" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      </div>
+    </details>
+    <button class="toggle" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+  <section class="reel" aria-label="A morning with Mućka">
+    <div class="stage">
+      <div class="scene">
+        <img src="../assets/balkon.jpg" alt="A black-and-white cow with a bell peers over a balcony railing beside red geraniums." fetchpriority="high" width="1920" height="1080">
+        <video playsinline preload="none" muted aria-hidden="true"></video>
+      </div>
+      <div class="intro">
+        <div class="kicker"><svg><use href="#sun"/></svg> Morning on the fourth floor</div>
+        <h1>A cow on <br><em>the balcony.</em></h1>
+        <p>Some people have geraniums. We’ve got Mućka,<br>the loudest neighbour on the block.</p>
+        <div class="actions">
+          <a class="pill" href="#mucka">Meet Mućka <svg class="down"><use href="#arrow"/></svg></a>
+          <button id="listen" hidden><span><svg><use href="#sound"/></svg></span><b>Listen</b></button>
+        </div>
+        <span id="sound-status" role="status"></span>
+      </div>
+      <div class="strip" hidden>
+        <a href="#mucka" class="scroll"><svg class="down"><use href="#arrow"/></svg>Scroll to bring the scene to life</a>
+        <div class="meter" aria-hidden="true"><span id="time">0:00</span><i></i>0:05</div>
+      </div>
+    </div>
+  </section>
+  <section id="mucka" class="wrap duo">
+    <figure>
+      <img src="../assets/mucka.jpg" alt="Mućka lowers her pink nose to sniff a geranium." width="800" height="1001" loading="lazy">
+      <figcaption>Mućka, fourth floor</figcaption>
+    </figure>
+    <div>
+      <div class="kicker">Around the neighbourhood</div>
+      <h2>Good morning.<br><em>Or rather, moo.</em></h2>
+      <p>At six on Monday morning, the man on the ground floor put down his paper. A big pink nose had appeared above his head, right between two flowerpots.</p>
+      <p>Now the whole block steps out onto their balconies each morning, coffee in hand. Everyone has the same question.</p>
+      <a class="link" href="#kalkulator">Who brought the milk today? <svg class="down"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section id="kalkulator" class="milk">
+    <div class="wrap">
+      <div class="kicker">Milk calculator</div>
+      <h2>How much milk <em>goes into your coffee?</em></h2>
+      <p>See how much milk your household uses in 30 days.</p>
+      <form class="calc">
+        <div class="controls">
+          <label for="cups">Coffees per day <output for="cups">2</output></label>
+          <input type="range" id="cups" min="1" max="20" value="2">
+          <label for="milk">Milk per cup <output for="milk">100 ml</output></label>
+          <input type="range" id="milk" min="0" max="300" step="5" value="100">
+          <label for="price">Price per litre <span class="number"><input type="number" step="0.01" min="0" max="999" value="4.50" required inputmode="decimal" id="price"> PLN</span></label>
+          <small>These are sample values. Adjust them to suit your household.</small>
+          <button type="reset">Reset</button>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h3>Milk used in 30 days</h3>
+          <strong id="litres">6 L</strong>
+          <div class="split">Cups of coffee <b id="total">60</b></div>
+          <div class="split">Cost of milk <b id="cost">PLN 27.00</b></div>
+          <p id="verdict">That’s 6 one-litre cartons.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="wrap duo faq" id="pytania">
+    <div>
+      <div class="kicker">Questions from the neighbours</div>
+      <h2>What do the<br><em>neighbours say?</em></h2>
+      <details open><summary>Does Mućka really live on a balcony?</summary>
+        <p>Only in our story. We made the photos and film with Higgsfield. Let’s leave the pastures to real cows and grow geraniums on the balcony.</p></details>
+      <details><summary>How did she get to the fourth floor?</summary>
+        <p>She took the lift. Afterwards, someone found a blade of grass and a note inside. “Please don’t press every button with your hoof.”</p></details>
+      <details><summary>Why does the film run backwards?</summary>
+        <p>Scroll up to take Mućka back to the start. Choose “Listen” to play the whole scene with sound. If you prefer reduced motion, the film only plays when you start it.</p></details>
+      <details><summary>Does the calculator include the cost of coffee?</summary>
+        <p>It only counts the milk. We multiply the cups per day by the milk in each cup and by 30 days. Then we convert the total to litres and multiply by the price per litre.</p></details>
+    </div>
+    <figure><img src="../assets/kawa.jpg" alt="A blue mug of coffee and a jug of milk on a sunny balcony." width="720" height="901" loading="lazy"></figure>
+  </section>
+  <section id="kontakt">
+    <div class="wrap duo">
+      <div><div class="kicker">Contact</div>
+        <h2>Letters to<br><em>Mućka.</em></h2>
+        <p>What should happen on the fourth floor tomorrow? Send your idea to the creator of BalconyCow.</p>
+        <a class="link" href="mailto:tomasz.jader@gmail.com">tomasz.jader@gmail.com <svg class="up"><use href="#arrow"/></svg></a>
+      </div>
+      <form id="letter" hidden>
+        <label for="name">Name</label><input id="name" autocomplete="given-name" required maxlength="60" placeholder="What’s your name?">
+        <label for="message">Message</label><textarea id="message" rows="4" required maxlength="1000" placeholder="Dear Mućka…"></textarea>
+        <div class="actions"><button type="submit" class="pill">Open email app <svg class="up"><use href="#arrow"/></svg></button>
+        <button id="copy" type="button">Copy message</button></div>
+        <small role="status">You’ll review and send the message in your email app.</small>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#start"><img src="../cow.svg" alt="" width="44" height="40">Balcony<span>Cow</span></a>
+  <a href="https://tomaszjader.github.io/balcony-farm/en/">Visit BalconyFarm ↗</a>
+  <a href="#start">Back to top ↑</a>
+</footer>
+</body>
+</html>
