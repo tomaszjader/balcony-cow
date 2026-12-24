@@ -282,3 +282,15 @@ html:not(:lang(pl)) #goal{width:117px}
   .language summary{font-size:13px}
   .toggle{width:32px;padding-left:8px}
 }
+
+/* Cross-project navigation. Keep these links visible independently of the header menu. */
+footer.wrap .brand{width:auto;margin-right:auto}
+footer .balconies{width:100%;flex:0 0 100%;min-width:0;border-top:1px solid var(--farm-line,var(--line));padding-top:22px;text-align:left}
+footer .balconies-title{display:block;font-size:15px;line-height:1.5;font-weight:700;margin-bottom:10px}
+footer .balconies-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 12px}
+footer .balconies-list a{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 0;min-height:44px;border-bottom:1px solid var(--farm-line,var(--line));font-size:14px;line-height:1.4;font-weight:600;letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere}
+footer .balconies-list a span{font-size:16px;flex:none}
+footer .balconies-list a:is(:hover,:focus-visible){border-bottom-color:currentColor}
+@media(max-width:1120px){footer .balconies-list{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}}
+@media(max-width:650px){footer .balconies-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}}
+@media(max-width:390px){footer .balconies-list a{font-size:13px}footer.wrap .brand{width:100%}}
